@@ -1,0 +1,1412 @@
+{
+  "metrics": {
+    "n": 232,
+    "exact_pct": 47.41379310344828,
+    "within1_pct": 71.55172413793103,
+    "mae": 1.6551724137931034,
+    "unparsed": 0,
+    "exact_pct_1 ship": 72.5925925925926,
+    "exact_pct_2-3 ships": 19.35483870967742,
+    "exact_pct_4+ ships": 0.0,
+    "seconds_per_image": 0.22258795908996473,
+    "request_seconds_per_image": 0.10435486450547489,
+    "prompt_tokens": 90,
+    "model_mb": 327.80976,
+    "mmproj_mb": 190.031584,
+    "agree_with_pytorch_pct": 100.0
+  },
+  "rows": [
+    {
+      "image": "000001.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000009.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000011.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000019.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000021.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000029.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000031.jpg",
+      "truth": 2,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000039.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000041.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000049.jpg",
+      "truth": 3,
+      "answer": "3.",
+      "pred": 3
+    },
+    {
+      "image": "000051.jpg",
+      "truth": 2,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000059.jpg",
+      "truth": 5,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000061.jpg",
+      "truth": 4,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000069.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000071.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000079.jpg",
+      "truth": 2,
+      "answer": "2.",
+      "pred": 2
+    },
+    {
+      "image": "000081.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000089.jpg",
+      "truth": 5,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000091.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000099.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000101.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000109.jpg",
+      "truth": 2,
+      "answer": "3.",
+      "pred": 3
+    },
+    {
+      "image": "000111.jpg",
+      "truth": 3,
+      "answer": "3.",
+      "pred": 3
+    },
+    {
+      "image": "000119.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000121.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000129.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000131.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000139.jpg",
+      "truth": 3,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000141.jpg",
+      "truth": 2,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000149.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000151.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000159.jpg",
+      "truth": 3,
+      "answer": "3.",
+      "pred": 3
+    },
+    {
+      "image": "000161.jpg",
+      "truth": 6,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000169.jpg",
+      "truth": 3,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000171.jpg",
+      "truth": 3,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000179.jpg",
+      "truth": 3,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000181.jpg",
+      "truth": 5,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000189.jpg",
+      "truth": 3,
+      "answer": "3.",
+      "pred": 3
+    },
+    {
+      "image": "000191.jpg",
+      "truth": 3,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000199.jpg",
+      "truth": 3,
+      "answer": "3.",
+      "pred": 3
+    },
+    {
+      "image": "000201.jpg",
+      "truth": 2,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000209.jpg",
+      "truth": 6,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000211.jpg",
+      "truth": 3,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000219.jpg",
+      "truth": 9,
+      "answer": "3.",
+      "pred": 3
+    },
+    {
+      "image": "000221.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000229.jpg",
+      "truth": 4,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000231.jpg",
+      "truth": 5,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000239.jpg",
+      "truth": 2,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000241.jpg",
+      "truth": 2,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000249.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000251.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000259.jpg",
+      "truth": 2,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000261.jpg",
+      "truth": 2,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000269.jpg",
+      "truth": 4,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000271.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000279.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000281.jpg",
+      "truth": 2,
+      "answer": "2.",
+      "pred": 2
+    },
+    {
+      "image": "000289.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000291.jpg",
+      "truth": 2,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000299.jpg",
+      "truth": 2,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000301.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000309.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000311.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000319.jpg",
+      "truth": 2,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000321.jpg",
+      "truth": 2,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000329.jpg",
+      "truth": 2,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000331.jpg",
+      "truth": 2,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000339.jpg",
+      "truth": 2,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000341.jpg",
+      "truth": 3,
+      "answer": "3.",
+      "pred": 3
+    },
+    {
+      "image": "000349.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000351.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000359.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000361.jpg",
+      "truth": 4,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000369.jpg",
+      "truth": 3,
+      "answer": "3.",
+      "pred": 3
+    },
+    {
+      "image": "000371.jpg",
+      "truth": 3,
+      "answer": "3.",
+      "pred": 3
+    },
+    {
+      "image": "000379.jpg",
+      "truth": 4,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000381.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000389.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000391.jpg",
+      "truth": 2,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000399.jpg",
+      "truth": 3,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000401.jpg",
+      "truth": 2,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000409.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000411.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000419.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000421.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000429.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000431.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000439.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000441.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000449.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000451.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000459.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000461.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000469.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000471.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000479.jpg",
+      "truth": 2,
+      "answer": "2.",
+      "pred": 2
+    },
+    {
+      "image": "000481.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000489.jpg",
+      "truth": 1,
+      "answer": "1",
+      "pred": 1
+    },
+    {
+      "image": "000491.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000499.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000501.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000509.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000511.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000519.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000521.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000529.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000531.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000539.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000541.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000549.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000551.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000559.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000561.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000569.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000571.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000579.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000581.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000589.jpg",
+      "truth": 1,
+      "answer": "3.",
+      "pred": 3
+    },
+    {
+      "image": "000591.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000599.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000601.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000609.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000611.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000619.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000621.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000629.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000631.jpg",
+      "truth": 3,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000639.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000641.jpg",
+      "truth": 2,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000649.jpg",
+      "truth": 2,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000651.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000659.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000661.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000669.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000671.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000679.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000681.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000689.jpg",
+      "truth": 2,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000691.jpg",
+      "truth": 2,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000699.jpg",
+      "truth": 2,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000701.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000709.jpg",
+      "truth": 2,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000711.jpg",
+      "truth": 2,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000719.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000721.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000729.jpg",
+      "truth": 7,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000731.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000739.jpg",
+      "truth": 19,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000741.jpg",
+      "truth": 3,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000749.jpg",
+      "truth": 5,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000751.jpg",
+      "truth": 9,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000759.jpg",
+      "truth": 2,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000761.jpg",
+      "truth": 3,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000769.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000771.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000779.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000781.jpg",
+      "truth": 2,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000789.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000791.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000799.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000801.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000809.jpg",
+      "truth": 5,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000811.jpg",
+      "truth": 5,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000819.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000821.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000829.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000831.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000839.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000841.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000849.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000851.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000859.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000861.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000869.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000871.jpg",
+      "truth": 2,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000879.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000881.jpg",
+      "truth": 3,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000889.jpg",
+      "truth": 4,
+      "answer": "3.",
+      "pred": 3
+    },
+    {
+      "image": "000891.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000899.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000901.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000909.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000911.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000919.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000921.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000929.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "000931.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000939.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000941.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000949.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000951.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000959.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000961.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000969.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000971.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000979.jpg",
+      "truth": 2,
+      "answer": "2.",
+      "pred": 2
+    },
+    {
+      "image": "000981.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000989.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000991.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "000999.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "001001.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "001009.jpg",
+      "truth": 2,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "001011.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "001019.jpg",
+      "truth": 3,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "001021.jpg",
+      "truth": 2,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "001029.jpg",
+      "truth": 5,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "001031.jpg",
+      "truth": 3,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "001039.jpg",
+      "truth": 9,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "001041.jpg",
+      "truth": 4,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "001049.jpg",
+      "truth": 2,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "001051.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "001059.jpg",
+      "truth": 2,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "001061.jpg",
+      "truth": 2,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "001069.jpg",
+      "truth": 3,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "001071.jpg",
+      "truth": 1,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "001079.jpg",
+      "truth": 2,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "001081.jpg",
+      "truth": 2,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "001089.jpg",
+      "truth": 5,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "001091.jpg",
+      "truth": 13,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "001099.jpg",
+      "truth": 9,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "001101.jpg",
+      "truth": 5,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "001109.jpg",
+      "truth": 11,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "001111.jpg",
+      "truth": 24,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "001119.jpg",
+      "truth": 1,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "001121.jpg",
+      "truth": 11,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "001129.jpg",
+      "truth": 9,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "001131.jpg",
+      "truth": 7,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "001139.jpg",
+      "truth": 6,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "001141.jpg",
+      "truth": 2,
+      "answer": "1.",
+      "pred": 1
+    },
+    {
+      "image": "001149.jpg",
+      "truth": 17,
+      "answer": "0",
+      "pred": 0
+    },
+    {
+      "image": "001151.jpg",
+      "truth": 5,
+      "answer": "0.",
+      "pred": 0
+    },
+    {
+      "image": "001159.jpg",
+      "truth": 10,
+      "answer": "0.",
+      "pred": 0
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "int8_head_neck_fp32": {
+    "median_ms": 22.335999488830566,
+    "mean_ms": 22.35228183110555,
+    "p95_ms": 22.540983486175538,
+    "p99_ms": 22.579547119140624,
+    "fps": 44.77077466356785,
+    "runs": 300,
+    "build": {
+      "build_s": 63.8,
+      "engine_mb": 41.3
+    },
+    "speedup": 1.14,
+    "fidelity_vs_pytorch_fp32": {
+      "mean_rel_err_pct": 25.236189365386963,
+      "pixels_within_5pct": 12.56692078765515,
+      "pixels_within_25pct": 58.77120599054797
+    }
+  },
+  "int8_norm_softmax_fp32": {
+    "median_ms": 22.03427219390869,
+    "mean_ms": 22.03365026473999,
+    "p95_ms": 22.10242118835449,
+    "p99_ms": 22.15411699295044,
+    "fps": 45.38384527520029,
+    "runs": 300,
+    "build": {
+      "build_s": 51.4,
+      "engine_mb": 30.8
+    },
+    "speedup": 1.16,
+    "fidelity_vs_pytorch_fp32": {
+      "mean_rel_err_pct": 24.821482598781586,
+      "pixels_within_5pct": 13.927153162790962,
+      "pixels_within_25pct": 61.02181721177752
+    }
+  },
+  "int8_head_neck_and_norm_softmax_fp32": {
+    "median_ms": 23.17471981048584,
+    "mean_ms": 23.180791994730633,
+    "p95_ms": 23.312420463562013,
+    "p99_ms": 23.366484241485594,
+    "fps": 43.15046775873127,
+    "runs": 300,
+    "build": {
+      "build_s": 37.1,
+      "engine_mb": 41.1
+    },
+    "speedup": 1.1,
+    "fidelity_vs_pytorch_fp32": {
+      "mean_rel_err_pct": 25.18710494041443,
+      "pixels_within_5pct": 12.588796384157336,
+      "pixels_within_25pct": 58.86231761408168
+    }
+  },
+  "int8_minmax_calibration": {
+    "median_ms": 21.323472023010254,
+    "mean_ms": 21.325242487589517,
+    "p95_ms": 21.395609855651855,
+    "p99_ms": 21.430629348754884,
+    "fps": 46.896677938794184,
+    "runs": 300,
+    "build": {
+      "build_s": 284.0,
+      "engine_mb": 30.7
+    },
+    "speedup": 1.2,
+    "fidelity_vs_pytorch_fp32": {
+      "mean_rel_err_pct": 64.10285830497742,
+      "pixels_within_5pct": 0.9908025383397939,
+      "pixels_within_25pct": 4.361222949639538
+    }
+  },
+  "int8_minmax_mlp_fc2_fp32": {
+    "median_ms": 22.6691837310791,
+    "mean_ms": 22.718405234018963,
+    "p95_ms": 23.0762508392334,
+    "p99_ms": 23.447720565795898,
+    "fps": 44.11274847223614,
+    "runs": 300,
+    "build": {
+      "build_s": 44.3,
+      "engine_mb": 52.3
+    },
+    "speedup": 1.13,
+    "fidelity_vs_pytorch_fp32": {
+      "mean_rel_err_pct": 60.95675230026245,
+      "pixels_within_5pct": 1.0304196210418548,
+      "pixels_within_25pct": 4.924871440571329
+    }
+  }
+}

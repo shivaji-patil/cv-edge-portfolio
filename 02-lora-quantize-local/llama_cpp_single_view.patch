@@ -1,0 +1,45 @@
+diff --git a/tools/mtmd/mtmd-image.cpp b/tools/mtmd/mtmd-image.cpp
+index 073d83d45..81054d405 100644
+--- a/tools/mtmd/mtmd-image.cpp
++++ b/tools/mtmd/mtmd-image.cpp
+@@ -1125,7 +1125,12 @@ mtmd_image_preproc_out mtmd_image_preprocessor_idefics3::preprocess(const clip_i
+         static_cast<int>(std::ceil(static_cast<float>(refined_size.width) / hparams.image_size)),
+         static_cast<int>(std::ceil(static_cast<float>(refined_size.height) / hparams.image_size)),
+     };
+-    for (int y = 0; y < refined_size.height; y += hparams.image_size) {
++    // transformers does not split an image that already fits in one tile: only the global view is used
++    const bool single_view = refined_size.width <= hparams.image_size && refined_size.height <= hparams.image_size;
++    if (single_view) {
++        instructions.grid_size = clip_image_size{0, 0};
++    }
++    for (int y = 0; !single_view && y < refined_size.height; y += hparams.image_size) {
+         for (int x = 0; x < refined_size.width; x += hparams.image_size) {
+             // LOG_INF("%s: adding slice at x=%d, y=%d\n", __func__, x, y);
+             instructions.slices.push_back(mtmd_image_preprocessor_llava_uhd::slice_coordinates{
+diff --git a/tools/mtmd/mtmd.cpp b/tools/mtmd/mtmd.cpp
+index 6ef4a9d3a..598bf6586 100644
+--- a/tools/mtmd/mtmd.cpp
++++ b/tools/mtmd/mtmd.cpp
+@@ -1385,6 +1385,8 @@ struct mtmd_tokenizer {
+                     add_text(ctx->tok_ov_img_end);
+                 }
+ 
++                const bool has_slices = !chunks.empty();
++
+                 // add slices (or tiles)
+                 if (!chunks.empty()) {
+                     LOG_DBG("%s: adding %d slices (%d rows x %d cols)\n", __func__, (int)chunks.size(), n_row, n_col);
+@@ -1426,7 +1428,12 @@ struct mtmd_tokenizer {
+ 
+                 // add overview image (last)
+                 if (!ctx->ov_img_first) {
+-                    add_text(ctx->tok_ov_img_start);
++                    if (ctx->slice_tmpl == MTMD_SLICE_TMPL_IDEFICS3 && !has_slices) {
++                        // the leading "\n\n" only separates the global view from the tiles above it
++                        add_text(std::vector<llama_token>(ctx->tok_ov_img_start.begin() + 1, ctx->tok_ov_img_start.end()));
++                    } else {
++                        add_text(ctx->tok_ov_img_start);
++                    }
+                     cur.entries.emplace_back(std::move(ov_chunk));
+                     add_text(ctx->tok_ov_img_end);
+                 }

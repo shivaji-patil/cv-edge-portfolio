@@ -1,0 +1,22 @@
+{
+  "always_1": {
+    "n": 232,
+    "exact_pct": 58.189655172413794,
+    "within1_pct": 75.43103448275862,
+    "mae": 1.353448275862069,
+    "unparsed": 0,
+    "exact_pct_1 ship": 100.0,
+    "exact_pct_2-3 ships": 0.0,
+    "exact_pct_4+ ships": 0.0
+  },
+  "always_2_mean": {
+    "n": 232,
+    "exact_pct": 17.24137931034483,
+    "within1_pct": 84.91379310344827,
+    "mae": 1.5172413793103448,
+    "unparsed": 0,
+    "exact_pct_1 ship": 0.0,
+    "exact_pct_2-3 ships": 64.51612903225806,
+    "exact_pct_4+ ships": 0.0
+  }
+}

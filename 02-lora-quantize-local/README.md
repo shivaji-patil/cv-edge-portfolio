@@ -2,6 +2,8 @@
 
 This project teaches SmolVLM-256M-Instruct, a small open-source vision-language model, to count ships in radar (SAR) satellite images. It fine-tunes the model with LoRA on one GTX 1080 Ti, converts it to GGUF, quantizes it, and runs it with llama.cpp on the GPU and on the CPU. Every step is scored on the same 232 test images.
 
+> **Correction, 15 December 2026: the accuracy after fine-tuning (86.2%) is inflated.** SSDD's own train/test split puts overlapping crops of the same radar scene on both sides. A check found that about 9 in 10 test images share pixels with a training image. The numbers below therefore mostly measure scenes the model has already seen. I am re-splitting the data by scene, retraining and re-measuring. The comparisons between PyTorch and the quantized models (same answers, size, speed) are not affected.
+
 ## Results
 
 Test set: 232 SSDD images, each with 1 to 24 ships.
@@ -74,7 +76,7 @@ The mismatch wrecked the base model but hardly touched the tuned one. For the tu
 ## Limits
 
 - One training run with one seed. Timings are averages over 232 images from a single pass.
-- SSDD images are small crops, and its test set is picked by file number. Neighbouring crops could fall on both sides of the split; I did not check for this.
+- The test set overlaps the training set; see the correction at the top.
 - Every image has at least one ship, so the model has never learned to answer 0.
 - The SSDD repository is Apache-2.0, but its dataset card warns that some source images (TerraSAR-X) may carry their own redistribution limits. The images are not included here.
 

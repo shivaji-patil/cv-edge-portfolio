@@ -5,7 +5,7 @@ Two small projects that show model deployment work with measured numbers.
 | Folder | What it shows | Status |
 |---|---|---|
 | `01-onnx-tensorrt-benchmark` | ONNX export, TensorRT FP32 and INT8 engines, latency and output drift against PyTorch, for a CNN and a vision transformer | Done on a GTX 1080 Ti |
-| `02-lora-quantize-local` | Fine-tune a small open-source model with LoRA, quantize it, run it locally | Done: 47% to 86% exact ship counts, then 518 MB to 279 MB with no answers changed |
+| `02-lora-quantize-local` | Fine-tune a small open-source model with LoRA, quantize it, run it locally | Quantized 518 MB to 279 MB with no answers changed. Accuracy is being re-measured: the dataset's own split leaks scenes into the test set |
 
 ## Setup
 

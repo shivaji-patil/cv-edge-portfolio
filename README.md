@@ -21,3 +21,9 @@ source env.sh
 `env.sh` puts the CUDA and TensorRT libraries on the library path. It also sets `GLIBC_TUNABLES=glibc.rtld.execstack=2`, because glibc 2.41 and later refuse to load one TensorRT 8.6 library without it.
 
 The versions are pinned because TensorRT 8.6.1 is the last release that supports GTX 10-series (Pascal) cards; the current release (11.5) refuses them.
+
+## License
+
+The code is under the [PolyForm Noncommercial License 1.0.0](LICENSE.md): free to use, change and share for any noncommercial purpose, including personal study, research and teaching. Commercial use needs permission.
+
+Third-party parts keep their own terms: `02-lora-quantize-local/llama_cpp_single_view.patch` modifies llama.cpp and is offered under llama.cpp's MIT license, the office photo in the depth figure is from the TUM RGB-D benchmark, and the models and datasets are not included.

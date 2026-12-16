@@ -1,0 +1,374 @@
+{
+  "clean": {
+    "n": 166,
+    "scenes": 47,
+    "tuned": {
+      "exact_pct": 72.9,
+      "ci95": [
+        60.8,
+        89.2
+      ]
+    },
+    "base": {
+      "exact_pct": 44.0,
+      "ci95": [
+        32.3,
+        60.7
+      ]
+    },
+    "always_1": {
+      "exact_pct": 56.6,
+      "ci95": [
+        41.5,
+        77.6
+      ]
+    },
+    "tuned_minus_always_1": {
+      "points": 16.3,
+      "ci95": [
+        5.6,
+        25.4
+      ]
+    },
+    "tuned_minus_base": {
+      "points": 28.9,
+      "ci95": [
+        19.4,
+        40.7
+      ]
+    }
+  },
+  "all_scene_split_test_images": {
+    "n": 204,
+    "scenes": 61,
+    "tuned": {
+      "exact_pct": 77.0,
+      "ci95": [
+        64.9,
+        91.2
+      ]
+    },
+    "base": {
+      "exact_pct": 46.6,
+      "ci95": [
+        35.4,
+        61.1
+      ]
+    },
+    "always_1": {
+      "exact_pct": 60.8,
+      "ci95": [
+        45.5,
+        79.1
+      ]
+    },
+    "tuned_minus_always_1": {
+      "points": 16.2,
+      "ci95": [
+        7.3,
+        24.5
+      ]
+    },
+    "tuned_minus_base": {
+      "points": 30.4,
+      "ci95": [
+        22.4,
+        40.5
+      ]
+    }
+  },
+  "flagged_only": {
+    "n": 38,
+    "scenes": 23,
+    "tuned": {
+      "exact_pct": 94.7,
+      "ci95": [
+        85.3,
+        100.0
+      ]
+    },
+    "base": {
+      "exact_pct": 57.9,
+      "ci95": [
+        40.5,
+        72.7
+      ]
+    },
+    "always_1": {
+      "exact_pct": 78.9,
+      "ci95": [
+        60.0,
+        92.5
+      ]
+    },
+    "tuned_minus_always_1": {
+      "points": 15.8,
+      "ci95": [
+        4.2,
+        32.4
+      ]
+    },
+    "tuned_minus_base": {
+      "points": 36.8,
+      "ci95": [
+        22.5,
+        53.3
+      ]
+    }
+  },
+  "clean_with_file_neighbour": {
+    "n": 84,
+    "scenes": 41,
+    "tuned": {
+      "exact_pct": 79.8,
+      "ci95": [
+        68.6,
+        90.2
+      ]
+    },
+    "base": {
+      "exact_pct": 46.4,
+      "ci95": [
+        32.1,
+        58.7
+      ]
+    },
+    "always_1": {
+      "exact_pct": 61.9,
+      "ci95": [
+        49.3,
+        76.1
+      ]
+    },
+    "tuned_minus_always_1": {
+      "points": 17.9,
+      "ci95": [
+        5.0,
+        30.1
+      ]
+    },
+    "tuned_minus_base": {
+      "points": 33.3,
+      "ci95": [
+        21.3,
+        48.5
+      ]
+    }
+  },
+  "clean_without_file_neighbour": {
+    "n": 82,
+    "scenes": 24,
+    "tuned": {
+      "exact_pct": 65.9,
+      "ci95": [
+        46.2,
+        93.3
+      ]
+    },
+    "base": {
+      "exact_pct": 41.5,
+      "ci95": [
+        21.0,
+        70.6
+      ]
+    },
+    "always_1": {
+      "exact_pct": 51.2,
+      "ci95": [
+        26.7,
+        84.9
+      ]
+    },
+    "tuned_minus_always_1": {
+      "points": 14.6,
+      "ci95": [
+        2.7,
+        24.0
+      ]
+    },
+    "tuned_minus_base": {
+      "points": 24.4,
+      "ci95": [
+        12.2,
+        36.2
+      ]
+    }
+  },
+  "table_clean": {
+    "always_1": {
+      "n": 166,
+      "exact_pct": 56.62650602409639,
+      "within1_pct": 72.89156626506023,
+      "mae": 1.283132530120482,
+      "unparsed": 0,
+      "exact_pct_1 ship": 100.0,
+      "exact_pct_2-3 ships": 0.0,
+      "exact_pct_4+ ships": 0.0
+    },
+    "base": {
+      "n": 166,
+      "exact_pct": 43.97590361445783,
+      "within1_pct": 64.45783132530121,
+      "mae": 1.680722891566265,
+      "unparsed": 0,
+      "exact_pct_1 ship": 73.40425531914893,
+      "exact_pct_2-3 ships": 6.976744186046512,
+      "exact_pct_4+ ships": 3.4482758620689653,
+      "images_differing_from_pytorch": null,
+      "seconds_per_image": 0.2275127826952467,
+      "request_seconds_per_image": null,
+      "model_mb": null,
+      "mmproj_mb": null
+    },
+    "lora_scene_cpu_f16": {
+      "n": 166,
+      "exact_pct": 72.89156626506023,
+      "within1_pct": 88.55421686746988,
+      "mae": 0.4457831325301205,
+      "unparsed": 0,
+      "exact_pct_1 ship": 96.80851063829788,
+      "exact_pct_2-3 ships": 65.11627906976744,
+      "exact_pct_4+ ships": 6.896551724137931,
+      "images_differing_from_pytorch": 0,
+      "seconds_per_image": 0.6191790911843247,
+      "request_seconds_per_image": 0.4931041883608879,
+      "model_mb": 327.808544,
+      "mmproj_mb": 190.0304
+    },
+    "lora_scene_cpu_q4_k_m": {
+      "n": 166,
+      "exact_pct": 74.09638554216868,
+      "within1_pct": 89.1566265060241,
+      "mae": 0.41566265060240964,
+      "unparsed": 0,
+      "exact_pct_1 ship": 96.80851063829788,
+      "exact_pct_2-3 ships": 67.44186046511628,
+      "exact_pct_4+ ships": 10.344827586206897,
+      "images_differing_from_pytorch": 3,
+      "seconds_per_image": 0.759026264392328,
+      "request_seconds_per_image": 0.6410435443329191,
+      "model_mb": 125.051936,
+      "mmproj_mb": 103.76864
+    },
+    "lora_scene_cpu_q8_0": {
+      "n": 166,
+      "exact_pct": 72.89156626506023,
+      "within1_pct": 87.95180722891565,
+      "mae": 0.45180722891566266,
+      "unparsed": 0,
+      "exact_pct_1 ship": 96.80851063829788,
+      "exact_pct_2-3 ships": 65.11627906976744,
+      "exact_pct_4+ ships": 6.896551724137931,
+      "images_differing_from_pytorch": 1,
+      "seconds_per_image": 0.821031324162237,
+      "request_seconds_per_image": 0.6963264194055228,
+      "model_mb": 175.053344,
+      "mmproj_mb": 103.76864
+    },
+    "lora_scene_f16_stock_llamacpp": {
+      "n": 166,
+      "exact_pct": 71.6867469879518,
+      "within1_pct": 86.74698795180723,
+      "mae": 0.45180722891566266,
+      "unparsed": 0,
+      "exact_pct_1 ship": 94.68085106382979,
+      "exact_pct_2-3 ships": 65.11627906976744,
+      "exact_pct_4+ ships": 6.896551724137931,
+      "images_differing_from_pytorch": 7,
+      "seconds_per_image": 0.29164405063299154,
+      "request_seconds_per_image": 0.16378565237962403,
+      "model_mb": 327.808544,
+      "mmproj_mb": 190.0304
+    },
+    "lora_scene_f16": {
+      "n": 166,
+      "exact_pct": 72.89156626506023,
+      "within1_pct": 88.55421686746988,
+      "mae": 0.4457831325301205,
+      "unparsed": 0,
+      "exact_pct_1 ship": 96.80851063829788,
+      "exact_pct_2-3 ships": 65.11627906976744,
+      "exact_pct_4+ ships": 6.896551724137931,
+      "images_differing_from_pytorch": 0,
+      "seconds_per_image": 0.22764193305492347,
+      "request_seconds_per_image": 0.10104363780627347,
+      "model_mb": 327.808544,
+      "mmproj_mb": 190.0304
+    },
+    "lora_scene_q4_k_m": {
+      "n": 166,
+      "exact_pct": 74.09638554216868,
+      "within1_pct": 89.1566265060241,
+      "mae": 0.40963855421686746,
+      "unparsed": 0,
+      "exact_pct_1 ship": 96.80851063829788,
+      "exact_pct_2-3 ships": 67.44186046511628,
+      "exact_pct_4+ ships": 10.344827586206897,
+      "images_differing_from_pytorch": 4,
+      "seconds_per_image": 0.2303879554169458,
+      "request_seconds_per_image": 0.10226484333957071,
+      "model_mb": 125.051936,
+      "mmproj_mb": 190.0304
+    },
+    "lora_scene_q4_k_m_vision_q8_0": {
+      "n": 166,
+      "exact_pct": 74.09638554216868,
+      "within1_pct": 89.7590361445783,
+      "mae": 0.40963855421686746,
+      "unparsed": 0,
+      "exact_pct_1 ship": 96.80851063829788,
+      "exact_pct_2-3 ships": 67.44186046511628,
+      "exact_pct_4+ ships": 10.344827586206897,
+      "images_differing_from_pytorch": 4,
+      "seconds_per_image": 0.22654054611470487,
+      "request_seconds_per_image": 0.09208934975493535,
+      "model_mb": 125.051936,
+      "mmproj_mb": 103.76864
+    },
+    "lora_scene_q8_0": {
+      "n": 166,
+      "exact_pct": 72.89156626506023,
+      "within1_pct": 88.55421686746988,
+      "mae": 0.4457831325301205,
+      "unparsed": 0,
+      "exact_pct_1 ship": 96.80851063829788,
+      "exact_pct_2-3 ships": 65.11627906976744,
+      "exact_pct_4+ ships": 6.896551724137931,
+      "images_differing_from_pytorch": 0,
+      "seconds_per_image": 0.2291379004549098,
+      "request_seconds_per_image": 0.10010815720620574,
+      "model_mb": 175.053344,
+      "mmproj_mb": 190.0304
+    },
+    "lora_scene_q8_0_vision_q8_0": {
+      "n": 166,
+      "exact_pct": 73.49397590361446,
+      "within1_pct": 87.95180722891565,
+      "mae": 0.4397590361445783,
+      "unparsed": 0,
+      "exact_pct_1 ship": 96.80851063829788,
+      "exact_pct_2-3 ships": 67.44186046511628,
+      "exact_pct_4+ ships": 6.896551724137931,
+      "images_differing_from_pytorch": 3,
+      "seconds_per_image": 0.22169294580446292,
+      "request_seconds_per_image": 0.09295870459697884,
+      "model_mb": 175.053344,
+      "mmproj_mb": 103.76864
+    },
+    "lora_scene": {
+      "n": 166,
+      "exact_pct": 72.89156626506023,
+      "within1_pct": 88.55421686746988,
+      "mae": 0.4457831325301205,
+      "unparsed": 0,
+      "exact_pct_1 ship": 96.80851063829788,
+      "exact_pct_2-3 ships": 65.11627906976744,
+      "exact_pct_4+ ships": 6.896551724137931,
+      "images_differing_from_pytorch": 0,
+      "seconds_per_image": 0.2629709898256788,
+      "request_seconds_per_image": null,
+      "model_mb": null,
+      "mmproj_mb": null
+    }
+  }
+}

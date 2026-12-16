@@ -1,22 +1,22 @@
 {
   "always_1": {
-    "n": 232,
-    "exact_pct": 58.189655172413794,
-    "within1_pct": 75.43103448275862,
-    "mae": 1.353448275862069,
+    "n": 204,
+    "exact_pct": 60.78431372549019,
+    "within1_pct": 76.47058823529412,
+    "mae": 1.1274509803921569,
     "unparsed": 0,
     "exact_pct_1 ship": 100.0,
     "exact_pct_2-3 ships": 0.0,
     "exact_pct_4+ ships": 0.0
   },
   "always_2_mean": {
-    "n": 232,
-    "exact_pct": 17.24137931034483,
-    "within1_pct": 84.91379310344827,
-    "mae": 1.5172413793103448,
+    "n": 204,
+    "exact_pct": 15.686274509803921,
+    "within1_pct": 85.29411764705883,
+    "mae": 1.3431372549019607,
     "unparsed": 0,
     "exact_pct_1 ship": 0.0,
-    "exact_pct_2-3 ships": 64.51612903225806,
+    "exact_pct_2-3 ships": 64.0,
     "exact_pct_4+ ships": 0.0
   }
 }

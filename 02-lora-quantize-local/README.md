@@ -1,54 +1,70 @@
 # LoRA fine-tune, quantize and run a vision-language model locally
 
-This project teaches SmolVLM-256M-Instruct, a small open-source vision-language model, to count ships in radar (SAR) satellite images. It fine-tunes the model with LoRA on one GTX 1080 Ti, converts it to GGUF, quantizes it, and runs it with llama.cpp on the GPU and on the CPU. Every step is scored on the same 232 test images.
+This project teaches SmolVLM-256M-Instruct, a small open-source vision-language model, to count ships in radar (SAR) satellite images. It fine-tunes the model with LoRA on one GTX 1080 Ti, converts it to GGUF, quantizes it, and runs it with llama.cpp on the GPU and on the CPU.
 
-> **Correction, 15 December 2026: the accuracy after fine-tuning (86.2%) is inflated.** SSDD's own train/test split puts overlapping crops of the same radar scene on both sides. A check found that about 9 in 10 test images share pixels with a training image. The numbers below therefore mostly measure scenes the model has already seen. I am re-splitting the data by scene, retraining and re-measuring. The comparisons between PyTorch and the quantized models (same answers, size, speed) are not affected.
+> **Correction, 15 December 2026.** The first version of this page reported 86.2% accuracy on the dataset's own test split. That split leaks: 216 of its 232 test images overlap an image used for training or validation. I rebuilt the split by scene, retrained with the same settings, and removed the test images that still overlapped. The accuracy is 72.9%. See [The leak](#the-leak).
 
 ## Results
 
-Test set: 232 SSDD images, each with 1 to 24 ships.
+Test set: 166 images from 47 scenes, each with 1 to 11 ships. No overlap with the training or validation images was found.
 
-| Model | Exact count | Within 1 | Mean absolute error |
-|---|---|---|---|
-| Always answer "1" (no image) | 58.2% | 75.4% | 1.35 |
-| SmolVLM-256M, before fine-tuning | 47.4% | 71.6% | 1.66 |
-| **SmolVLM-256M + LoRA** | **86.2%** | **94.0%** | **0.33** |
+| Model | Exact count | 95% interval | Within 1 | Mean absolute error |
+|---|---|---|---|---|
+| Always answer "1" (no image) | 56.6% | 42 to 78% | 72.9% | 1.28 |
+| SmolVLM-256M, before fine-tuning | 44.0% | 32 to 61% | 64.5% | 1.68 |
+| **SmolVLM-256M + LoRA** | **72.9%** | 61 to 89% | **88.6%** | **0.45** |
 
-The 95% interval on 86.2% is 81% to 90%.
+The intervals resample whole scenes and are wide because there are only 47. The gains are clearer: 16 points over always answering "1" (interval 6 to 25) and 29 over the base model (19 to 41).
 
 | Ships in the image | Test images | Before | After LoRA |
 |---|---|---|---|
-| 1 | 135 | 72.6% | 99.3% |
-| 2 to 3 | 62 | 19.4% | 82.3% |
-| 4 or more | 35 | 0% | 42.9% |
+| 1 | 94 | 73.4% | 96.8% |
+| 2 to 3 | 43 | 7.0% | 65.1% |
+| 4 or more | 29 | 3.4% | 6.9% |
 
 ### After quantization (llama.cpp, GTX 1080 Ti)
 
-| Language model / vision part | Total size | Exact count | Same answer as PyTorch | Model time per image |
+| Language model / vision part | Total size | Exact count | Images where the count differs from PyTorch | Model time per image |
 |---|---|---|---|---|
-| f16 / f16 | 518 MB | 86.2% | 100% | 102 ms |
-| Q8_0 / f16 | 365 MB | 86.2% | 100% | 99 ms |
-| Q8_0 / Q8_0 | 279 MB | 86.2% | 100% | 93 ms |
-| Q4_K_M / f16 | 315 MB | 86.2% | 97.4% | 101 ms |
-| Q4_K_M / Q8_0 | 229 MB | 87.1% | 97.8% | 94 ms |
+| f16 / f16 | 518 MB | 72.9% | 0 | 101 ms |
+| Q8_0 / f16 | 365 MB | 72.9% | 0 | 100 ms |
+| Q8_0 / Q8_0 | 279 MB | 73.5% | 3 | 93 ms |
+| Q4_K_M / f16 | 315 MB | 74.1% | 4 | 102 ms |
+| Q4_K_M / Q8_0 | 229 MB | 74.1% | 4 | 92 ms |
 
-Model time is the llama-server request only. Reading and resizing the image in Python adds about 120 ms.
+Model time is the llama-server request only. Reading and resizing the image in Python adds about 130 ms.
 
 ### CPU only (Core i9-7900X)
 
 | Language model / vision part | Exact count | Model time per image |
 |---|---|---|
-| f16 / f16 | 86.2% | 507 ms |
-| Q8_0 / Q8_0 | 86.2% | 630 ms |
-| Q4_K_M / Q8_0 | 86.6% | 705 ms |
+| f16 / f16 | 72.9% | 493 ms |
+| Q8_0 / Q8_0 | 72.9% | 696 ms |
+| Q4_K_M / Q8_0 | 74.1% | 641 ms |
 
 ## What the numbers say
 
-1. **Fine-tuning made the model useful.** The base model did worse than always answering "1". LoRA trained 7.5 M added parameters in 26 minutes and beat both baselines.
-2. **Q8_0 is free here.** Both parts at Q8_0 cut the size by 46% and gave the same count as PyTorch on all 232 images.
-3. **Q4_K_M changes a few answers, not the accuracy.** It differs from PyTorch on 5 or 6 images, some better and some worse. Its 87.1% is not a real gain over 86.2%: it lost 1 image and won 3.
-4. **Quantization saves space, not time.** GPU time barely moves. On this CPU, f16 was the fastest. From image file to answer, llama.cpp on the GPU (about 0.22 s) is no faster than PyTorch (0.21 s for the base model; 0.25 s with the adapter unmerged).
-5. **Crowded scenes are still weak.** With 4 or more ships, fewer than half the counts are exact, and the model mostly undercounts. The worst misses are 24 ships counted as 11 and 13 counted as 1. Only 108 of the 711 training images have 4 or more ships.
+1. **Fine-tuning works for one to three ships.** The base model did worse than always answering "1". LoRA trained 7.5 M added parameters in 34 minutes and beat both baselines.
+2. **It fails on crowded scenes.** With 4 or more ships, only 2 of 29 counts are exact. Only 110 of the 715 training images are like this.
+3. **Q8_0 for the language model changes nothing here.** The size drops by 30% and every count matches PyTorch. Quantizing the vision part as well saves 46% and changes 3 of 166 counts.
+4. **Q4_K_M is not more accurate.** Its 74.1% against 72.9% is 2 images.
+5. **Quantization saves space, not time.** GPU time barely moves, and on this CPU f16 was the fastest. From image file to answer, llama.cpp on the GPU (0.23 s) is no faster than PyTorch (0.23 s for the base model; 0.26 s with the adapter unmerged).
+
+## The leak
+
+SSDD images are small crops of larger radar images. Its published split puts overlapping crops on both sides: 9 test images are exact copies of training images, and 216 of 232 share pixels with a training or validation image. A model can score well by recognising the scene.
+
+| Test set | Images | Always "1" | Base model | Fine-tuned |
+|---|---|---|---|---|
+| Dataset's own split | 232 | 58.2% | 47.4% | 86.2% |
+| Split by scene | 204 | 60.8% | 46.6% | 77.0% |
+| **Split by scene, flagged images removed** | **166** | **56.6%** | **44.0%** | **72.9%** |
+
+How the new split was made:
+
+1. `scene_groups.py` matches local detail (SIFT) between every pair of images, including mirrored ones, and links two images if their shared pixels correlate. 3,277 links join the 1,021 images into 215 groups.
+2. `make_scene_split.py` deals whole groups to train (715), validation (102) and test (204). The rules were fixed before training, and the training set is the same size as before (711), so the split is the main change.
+3. `check_split.py`, a more sensitive search run after the first scores, found overlaps the first one had missed. It flagged 38 test images. The model got 94.7% of them right, so all 38 were removed, including doubtful matches.
 
 ## Making llama.cpp match PyTorch
 
@@ -57,7 +73,9 @@ A quantized score means nothing until the unquantized GGUF reproduces PyTorch. A
 - **Image layout.** Training sends one 512x512 view (64 image tokens). llama.cpp always adds tiles as well, even when the image fits in one. `llama_cpp_single_view.patch` makes it send only the single view in that case, as Hugging Face does. Larger images still tile as before (1,150 prompt tokens in both).
 - **One extra space.** The chat endpoint builds `User: <image>`; training used `User:<image>`. `eval_gguf.py` sends the exact training prompt instead.
 
-With both fixed, the f16 GGUF gives the same count as PyTorch on 232 of 232 images, for the base model and the tuned one.
+With both fixed, the f16 GGUF gives the same count as PyTorch on every test image, for the first tuned model and the retrained one. The base model also matches on all 232 images of the original test set.
+
+This table compares image layouts on the dataset's own split, with the first tuned model. Read it for the differences between rows, not for accuracy:
 
 | Image layout in llama.cpp | Prompt tokens | Base model | Tuned model | Model time (tuned) |
 |---|---|---|---|---|
@@ -69,23 +87,26 @@ The mismatch wrecked the base model but hardly touched the tuned one. For the tu
 
 ## Method
 
-- **Data:** SSDD, 711 train, 78 validation (a seeded cut of the training set) and 232 test images. The target is the number of labelled ship boxes.
+- **Data:** 1,021 SSDD images: 715 train, 102 validation, 204 test before the flagged images were removed. The target is the number of labelled ship boxes. The 139 images in the download's `valid` folder were not used.
 - **Training:** LoRA rank 16 on every linear layer of the vision encoder and language model, 2.9% of all parameters. FP32, batch 8, 6 epochs, learning rate 2e-4 with cosine decay. Flips and 90-degree turns as augmentation.
-- **Model choice:** the epoch with the best validation accuracy (epoch 4, 89.7%). The test set was not used for training or for choosing the epoch.
+- **Model choice:** the epoch with the best validation accuracy (epoch 4, 75.5%). The test set was not used for training or for choosing the epoch.
 
 ## Limits
 
-- One training run with one seed. Timings are averages over 232 images from a single pass.
-- The test set overlaps the training set; see the correction at the top.
+- One training run with one seed, and only 47 test scenes. Timings are averages from a single pass over 204 images.
+- Pixel matching cannot link neighbouring crops that do not overlap, so some test images may still come from the same radar image as a training image. Images with a neighbouring file number in training or validation scored higher (79.8% of 84) than the rest (65.9% of 82). Part of that gap is easier images: always answering "1" gets 61.9% and 51.2%.
 - Every image has at least one ship, so the model has never learned to answer 0.
 - The SSDD repository is Apache-2.0, but its dataset card warns that some source images (TerraSAR-X) may carry their own redistribution limits. The images are not included here.
 
 ## Run it
 
 ```bash
-.venv/bin/python train_lora.py --epochs 6 --name lora_r16   # about 26 min
-GPU=0 ./run_all.sh lora_r16                                 # merge, convert, quantize, test scores
+.venv/bin/python train_lora.py --epochs 6 --name lora_scene   # about 35 min
+GPU=0 ./run_all.sh lora_scene                                 # merge, convert, quantize, test scores
+.venv/bin/python analyse_scene.py                             # tables and intervals above
 ```
+
+`splits/scene.json` holds the split. To rebuild it, run `scene_groups.py`, `make_scene_split.py` and `check_split.py`; they also need `opencv-python-headless`. Set `SSDD_SPLIT=official` to use the dataset's own split.
 
 `run_all.sh` does not cover the base-model GGUF rows or the 16-tile row. For those, convert the base model the same way and set `clip.vision.preproc_image_size` in the vision GGUF (512 or 2048) with llama.cpp's `gguf_set_metadata.py`.
 
@@ -104,4 +125,7 @@ mkdir -p ../mtmd-patched && cp -a build/bin/libmtmd.so* ../mtmd-patched/
 | `train_lora.py`, `eval_hf.py` | Fine-tuning and PyTorch evaluation |
 | `merge_lora.py`, `make_gguf.sh` | Merge the adapter, convert and quantize |
 | `eval_gguf.py`, `run_all.sh` | llama.cpp evaluation and the full test run |
-| `results/` | Scores and every individual answer |
+| `scene_groups.py`, `make_scene_split.py`, `check_split.py` | Find shared scenes, build the split, check it |
+| `check_overlap.py` | Overlap check of the dataset's own split |
+| `analyse_scene.py` | Final tables and intervals |
+| `results/` | Scores and every individual answer; `official_split/` holds the superseded ones |

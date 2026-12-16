@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Test-set scores after training (PyTorch, quantized GPU and CPU runs). Usage: GPU=0 ./run_all.sh lora_r16
+# Test-set scores after training (PyTorch, quantized GPU and CPU runs). Usage: GPU=0 ./run_all.sh lora_scene
 set -euo pipefail
 cd "$(dirname "$0")"
 NAME="${1:?adapter name under outputs/}"

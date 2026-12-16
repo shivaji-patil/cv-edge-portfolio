@@ -1,5 +1,6 @@
 """Shared pieces: SSDD splits, the prompt, answer parsing and scoring."""
 import json
+import os
 import random
 import re
 from pathlib import Path
@@ -21,11 +22,22 @@ def count_ships(label_file: Path) -> int:
     return sum(1 for line in label_file.read_text().splitlines() if line.strip())
 
 
-def load_split(split: str) -> list:
-    """Return [(image_path, ship_count)]. 'train' and 'val' are a seeded 90/10 cut of SSDD train."""
-    src = "test" if split == "test" else "train"
-    items = [(p, count_ships(DATA / "labels" / src / (p.stem + ".txt")))
-             for p in sorted((DATA / "images" / src).glob("*.jpg"))]
+def load_split(split: str, scheme: str = None) -> list:
+    """Return [(image_path, ship_count)] for 'train', 'val' or 'test'.
+
+    scheme 'scene' (default): splits/scene.json, with no detected overlap between splits (see make_scene_split.py).
+    scheme 'official': SSDD's own train/test split, which leaks scenes; 'val' is a seeded 10% cut of its train part.
+    """
+    scheme = scheme or os.environ.get("SSDD_SPLIT", "scene")
+    folders = [DATA / "images" / s for s in ("train", "test")]
+    every = {p.name: (p, count_ships(DATA / "labels" / f.name / (p.stem + ".txt")))
+             for f in folders for p in sorted(f.glob("*.jpg"))}
+    if scheme == "scene":
+        names = json.loads((HERE / "splits" / "scene.json").read_text())[split]
+        return [every[n] for n in names]
+    if scheme != "official":
+        raise ValueError(scheme)
+    items = [v for v in every.values() if v[0].parent.name == ("test" if split == "test" else "train")]
     if split == "test":
         return items
     random.Random(0).shuffle(items)

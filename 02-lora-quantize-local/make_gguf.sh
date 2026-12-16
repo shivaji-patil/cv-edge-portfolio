@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Merge the adapter, convert to GGUF (f16), then quantize the language model to Q8_0 and Q4_K_M.
-# Usage: ./make_gguf.sh lora_r16
+# Usage: ./make_gguf.sh lora_scene
 set -euo pipefail
 cd "$(dirname "$0")"
 NAME="${1:?adapter name under outputs/}"
